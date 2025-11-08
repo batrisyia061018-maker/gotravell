@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GoTravel - Booking</title>
+
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+
+  <!-- Custom CSS -->
+  <style>
+    body.page-bg {
+      background-color: #fdf2f8;
+      font-family: "Poppins", sans-serif;
+    }
+    .text-pink {
+      color: #d63384;
+    }
+    .btn-pink {
+      background-color: #d63384;
+      color: white;
+      border: none;
+    }
+    .btn-pink:hover {
+      background-color: #b82d72;
+    }
+    .pastel-card {
+      background-color: #fff;
+      border-radius: 15px;
+    }
+    .logo-img {
+      width: 100px;
+      border-radius: 50%;
+    }
+    .footer-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background-color: #fff;
+      border-top: 1px solid #f1b6d0;
+    }
+    .footer-nav .nav-link.active {
+      color: #d63384;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body class="page-bg">
+  <div data-role="page" id="booking-page">
+    <header class="text-center py-4">
+      <img src="images/logo.jpg" class="logo-img" alt="GoTravel Logo">
+      <h2 class="text-pink">Book Your Trip</h2>
+      <p class="text-muted small">Plan your next adventure with ease</p>
+    </header>
+
+    <main class="container mb-5 pb-5">
+      <div class="card pastel-card p-3 shadow-sm">
+        <form id="bookingForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input id="fullname" class="form-control" type="text" placeholder="Your name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input id="email" class="form-control" type="email" placeholder="yourname@email.com">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input id="phone" class="form-control" type="tel" placeholder="e.g. 0123456789" maxlength="15">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Destination</label>
+            <select id="destination" class="form-select">
+              <option value="" disabled selected>Select destination</option>
+              <option value="Bali">Bali</option>
+              <option value="Paris">Paris</option>
+              <option value="Tokyo">Tokyo</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Travel Date</label>
+            <input id="travelDate" class="form-control" type="date">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Number of Pax</label>
+            <input id="pax" class="form-control" type="number" min="1" value="1">
+          </div>
+
+          <div class="d-grid">
+            <button id="confirmBtn" type="button" class="btn btn-pink">Confirm</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 shadow">
+          <div class="modal-body text-center py-4">
+            <svg id="checkAnim" width="80" height="80" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="42" cy="42" r="40" stroke="#f6a5c0" stroke-width="4" fill="rgba(248,204,218,0.12)"/>
+              <path id="checkPath" d="M26 43 L36 53 L58 31" stroke="#d63384" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="100" stroke-dashoffset="100"/>
+            </svg>
+            <h5 class="text-pink fw-bold mt-3">Booking Confirmed!</h5>
+            <p class="text-muted small" id="bookingSummary"></p>
+            <div class="d-grid mt-3">
+              <button class="btn btn-pink" data-bs-dismiss="modal">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Navigation -->
+    <div class="footer-nav">
+      <div class="d-flex justify-content-around py-2">
+        <a href="home.html" class="nav-link text-center" data-ajax="false"><i class="bi bi-house-fill"></i><br><small>Home</small></a>
+        <a href="gallery.html" class="nav-link text-center" data-ajax="false"><i class="bi bi-image"></i><br><small>Gallery</small></a>
+        <a href="booking.html" class="nav-link text-center active"><i class="bi bi-calendar-check"></i><br><small>Booking</small></a>
+        <a href="index.html" class="nav-link text-danger text-center" data-ajax="false"><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JS Functionality -->
+  <script>
+    $(document).ready(function() {
+      $('#confirmBtn').click(function() {
+        const name = $('#fullname').val().trim();
+        const email = $('#email').val().trim();
+        const phone = $('#phone').val().trim();
+        const destination = $('#destination').val();
+        const date = $('#travelDate').val();
+        const pax = $('#pax').val();
+
+        // Semak input
+        if (!name || !email || !phone || !destination || !date || !pax) {
+          alert('Please fill in all fields before confirming.');
+          return;
+        }
+
+        // Masukkan ringkasan booking dalam modal
+        $('#bookingSummary').html(
+          `<strong>${name}</strong><br>
+          Destination: ${destination}<br>
+          Date: ${date}<br>
+          Number of Pax: ${pax}<br>
+          Contact: ${phone} | ${email}`
+        );
+
+        // Papar modal popup
+        const modal = new bootstrap.Modal(document.getElementById('successModal'));
+        modal.show();
+
+        // Animasi tanda ✔️
+        setTimeout(() => {
+          $('#checkPath').css({
+            strokeDashoffset: 0,
+            transition: 'stroke-dashoffset 1s ease'
+          });
+        }, 300);
+
+        // Reset borang selepas popup
+        $('#bookingForm')[0].reset();
+      });
+    });
+  </script>
+</body>
+</html>

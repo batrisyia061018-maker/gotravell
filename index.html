@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GoTravel - Login</title>
+  <!-- Google Fonts Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <!-- jQuery Mobile CSS -->
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+
+  <style>
+  .page-bg {
+  background-color: #fdf2f8;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;      /* vertical center */
+  justify-content: center;  /* horizontal center */
+  padding: 20px;            /* optional supaya tak melekat sangat dkt tepi */
+}
+
+    /* --- Butang pink lembut (seragam dengan booking) --- */
+    .btn-pink {
+      background-color: #d63384;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      transition: 0.3s;
+      padding: 12px 20px;
+      font-weight: 500;
+      font-size: 16px;
+    }
+    .btn-pink:hover {
+      background-color: #b82d72;
+      color: white;
+    }
+
+    /* Butang Guest */
+    .btn-guest {
+      background-color: white;
+      color: #6c757d;
+      border: 2px solid #dee2e6;
+      border-radius: 10px;
+      transition: 0.3s;
+      padding: 12px 20px;
+      font-weight: 500;
+      font-size: 16px;
+    }
+    .btn-guest:hover {
+      background-color: #f8f9fa;
+      border-color: #d63384;
+      color: #d63384;
+    }
+
+    /* Warna latar belakang */
+    .page-bg {
+      background-color: #fdf2f8;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .text-pink {
+      color: #d63384;
+    }
+
+    .logo-img {
+      width: 150px; /* Lebih besar */
+      border-radius: 50%;
+    }
+
+    .pastel-card {
+      background-color: white;
+      border-radius: 15px;
+      border: none;
+      padding: 30px !important; /* Lebih besar */
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 12px 15px; /* Lebih besar */
+      border: 1px solid #e9ecef;
+      font-size: 16px; /* Lebih besar */
+    }
+
+    .form-control:focus {
+      border-color: #d63384;
+      box-shadow: 0 0 0 0.2rem rgba(214, 51, 132, 0.25);
+    }
+
+    .welcome-title {
+      font-weight: 700;
+      margin-top: 20px;
+      font-size: 28px; /* Lebih besar */
+    }
+
+    .login-subtitle {
+      font-size: 16px; /* Lebih besar */
+      margin-bottom: 25px;
+    }
+
+    .login-heading {
+      font-size: 22px; /* Lebih besar */
+      margin-bottom: 25px;
+    }
+
+    .form-label {
+      font-size: 16px; /* Lebih besar */
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .link-small {
+      font-size: 14px; /* Sesuai dengan gambar */
+    }
+
+    /* Container yang lebih besar dan tetap */
+    .login-container {
+      max-width: 800px; /* Besarkan dari 500px ke 800px */
+      margin: 0 auto;
+    }
+
+    /* Animasi checkmark */
+    @keyframes dash {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .check-anim {
+      animation: dash 1s ease forwards;
+    }
+  </style>
+</head>
+<body class="page-bg">
+
+  <!-- jQuery Mobile page wrapper -->
+  <div data-role="page" id="login-page">
+    <main class="container py-5">
+      <div class="login-container">
+        <div class="text-center mb-4">
+          <img src="images/logo.jpg" class="logo-img" alt="GoTravel Logo">
+          <h1 class="welcome-title text-pink">Welcome to GoTravel</h1>
+          <p class="login-subtitle text-muted">Sign in to explore destinations & book your trip</p>
+        </div>
+
+        <div class="card pastel-card shadow-sm">
+          <form id="loginForm" novalidate>
+            <h5 class="login-heading text-center text-pink">Login</h5>
+
+            <div class="mb-4">
+              <label class="form-label">Username</label>
+              <input id="username" type="text" class="form-control" placeholder="username">
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Password</label>
+              <input id="password" type="password" class="form-control" placeholder="password">
+            </div>
+
+            <div class="d-grid gap-2 mb-3">
+              <button id="loginBtn" class="btn btn-pink" type="button">Login</button>
+              <button id="guestBtn" class="btn btn-guest" type="button">Continue as Guest</button>
+            </div>
+
+            <div class="d-flex justify-content-between link-small">
+              <a href="#" id="showRegister">New Registration</a>
+              <a href="#" id="forgotLink">Forgot Password?</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ✅ Login Success Modal -->
+  <div class="modal fade" id="loginSuccessModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 shadow text-center p-4">
+        <svg id="checkAnimLogin" width="80" height="80" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="42" cy="42" r="40" stroke="#f6a5c0" stroke-width="4" fill="rgba(248,204,218,0.12)"/>
+          <path id="checkPathLogin" d="M26 43 L36 53 L58 31" stroke="#d63384" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="100" stroke-dashoffset="100"/>
+        </svg>
+        <h5 class="text-pink fw-bold mt-3">Login Successful!</h5>
+        <p class="text-muted small">Welcome to GoTravel 🌸</p>
+        <div class="d-grid mt-3">
+          <button class="btn btn-pink" data-bs-dismiss="modal" id="continueBtn">Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-pink"><i class="bi bi-person-plus"></i> New Registration</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="registerForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input id="regUsername" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input id="regPassword" type="password" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Confirm Password</label>
+              <input id="regPassword2" type="password" class="form-control">
+            </div>
+            <div class="d-grid">
+              <button class="btn btn-pink" type="submit">Register</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal fade" id="forgotModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-pink"><i class="bi bi-key-fill"></i> Reset Password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="fp-step1">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input id="fp-username" class="form-control">
+            </div>
+            <div class="d-grid">
+              <button id="fp-check" class="btn btn-pink" type="button">Next</button>
+            </div>
+          </div>
+
+          <div id="fp-step2" style="display:none;">
+            <div class="mb-3">
+              <label class="form-label">New Password</label>
+              <input id="fp-newpass" class="form-control" type="password">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Confirm Password</label>
+              <input id="fp-confpass" class="form-control" type="password">
+            </div>
+            <div class="d-grid">
+              <button id="fp-reset" class="btn btn-pink" type="button">Reset Password</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    $(document).ready(function() {
+      // Bila tekan login
+      $('#loginBtn').click(function(e) {
+        e.preventDefault();
+        const username = $('#username').val().trim();
+        const password = $('#password').val().trim();
+
+        if (!username || !password) {
+          alert('Please enter your username and password.');
+          return;
+        }
+
+        // Papar modal login berjaya
+        const modal = new bootstrap.Modal(document.getElementById('loginSuccessModal'));
+        modal.show();
+
+        // Animasi tanda ✔
+        setTimeout(() => {
+          $('#checkPathLogin').css({
+            strokeDashoffset: 0,
+            transition: 'stroke-dashoffset 1s ease'
+          });
+        }, 300);
+      });
+
+      // Bila tekan continue
+      $('#continueBtn').click(function() {
+        window.location.href = 'home.html'; // ubah ke page destinasi sebenar
+      });
+
+      // Buka modal register & forgot password
+      $('#showRegister').click(() => new bootstrap.Modal($('#registerModal')).show());
+      $('#forgotLink').click(() => new bootstrap.Modal($('#forgotModal')).show());
+      
+      // Fungsi untuk Continue as Guest
+      $('#guestBtn').click(function() {
+        // Tindakan untuk guest user
+        alert('Continuing as guest. You will have limited access.');
+        // Redirect atau set flag untuk guest user
+        window.location.href = 'home.html?guest=true';
+      });
+      
+      // Fungsi untuk Forgot Password
+      $('#fp-check').click(function() {
+        const username = $('#fp-username').val().trim();
+        
+        if (!username) {
+          alert('Please enter your username.');
+          return;
+        }
+        
+        // Simulasi cari username (dalam aplikasi sebenar, ini akan panggil API)
+        // Untuk demo, kita anggap username ditemui
+        $('#fp-step1').hide();
+        $('#fp-step2').show();
+      });
+      
+      $('#fp-reset').click(function() {
+        const newPass = $('#fp-newpass').val();
+        const confPass = $('#fp-confpass').val();
+        
+        if (!newPass || !confPass) {
+          alert('Please fill in both password fields.');
+          return;
+        }
+        
+        if (newPass !== confPass) {
+          alert('Passwords do not match.');
+          return;
+        }
+        
+        // Simulasi reset password berjaya
+        alert('Password has been reset successfully!');
+        $('#forgotModal').modal('hide');
+        
+        // Reset form
+        $('#fp-step1').show();
+        $('#fp-step2').hide();
+        $('#fp-username').val('');
+        $('#fp-newpass').val('');
+        $('#fp-confpass').val('');
+      });
+      
+      // Fungsi untuk Registration
+      $('#registerForm').submit(function(e) {
+        e.preventDefault();
+        
+        const username = $('#regUsername').val().trim();
+        const password = $('#regPassword').val();
+        const password2 = $('#regPassword2').val();
+        
+        if (!username || !password || !password2) {
+          alert('Please fill in all fields.');
+          return;
+        }
+        
+        if (password !== password2) {
+          alert('Passwords do not match.');
+          return;
+        }
+        
+        // Simulasi pendaftaran berjaya
+        alert('Registration successful! You can now login with your credentials.');
+        $('#registerModal').modal('hide');
+        
+        // Reset form
+        $('#regUsername').val('');
+        $('#regPassword').val('');
+        $('#regPassword2').val('');
+      });
+    });
+  </script>
+</body>
+</html>

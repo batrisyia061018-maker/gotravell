@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GoTravel - Gallery</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-bg">
+  <div data-role="page" id="gallery-page">
+    <header class="text-center py-4">
+      <img src="images/logo.jpg" class="logo-img" alt="GoTravel Logo">
+      <h2 class="text-pink">Travel Gallery</h2>
+      <p class="text-muted small">Our favourite destinations</p>
+    </header>
+
+    <main class="container mb-5 pb-5">
+      <div id="travelCarousel" class="carousel slide shadow rounded-4 overflow-hidden" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="images/balii.jpg" class="d-block w-100" alt="Bali">
+            <div class="carousel-caption"><h5>Bali</h5><p>Island of Gods</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/pariss.jpg" class="d-block w-100" alt="Paris">
+            <div class="carousel-caption"><h5>Paris</h5><p>City of Love</p></div>
+          </div>
+          <div class="carousel-item">
+            <img src="images/tokyoo.jpg" class="d-block w-100" alt="Tokyo">
+            <div class="carousel-caption"><h5>Tokyo</h5><p>Culture & Lights</p></div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#travelCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+        <button class="carousel-control-next" type="button" data-bs-target="#travelCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+      </div>
+    </main>
+
+    <div class="footer-nav">
+      <div class="d-flex justify-content-around py-2">
+        <a href="home.html" class="nav-link text-center" data-ajax="false"><i class="bi bi-house-fill"></i><br><small>Home</small></a>
+        <a href="gallery.html" class="nav-link text-center active"><i class="bi bi-image"></i><br><small>Gallery</small></a>
+        <a href="booking.html" class="nav-link text-center" data-ajax="false"><i class="bi bi-calendar-check"></i><br><small>Booking</small></a>
+        <a href="index.html" class="nav-link text-danger text-center" data-ajax="false"><i class="bi bi-box-arrow-right"></i><br><small>Logout</small></a>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </div>
+</body>
+</html>
